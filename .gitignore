@@ -1,0 +1,13 @@
+# Dependency folders (Never upload these)
+node_modules/
+
+# Local configuration and secret files
+.env
+.env.local
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Vercel deployment folder
+.vercel/

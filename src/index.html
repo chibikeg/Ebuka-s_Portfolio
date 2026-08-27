@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ebuka Odenigbo · Data Analyst</title>
+  <!-- Tailwind CSS v4.3 (lightweight) -->
+  <link href="./output.css" rel="stylesheet">
+  <!-- Font: Inter (modern, professional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #fafafa; color: #121212; scroll-behavior: smooth; }
+    /* subtle scroll progress (UX detail) */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 2px; background: #1a1a1a; z-index: 999;
+      width: 0%; transition: width 0.1s ease;
+    }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .section-padding { padding: 5rem 1.5rem; }
+    @media (min-width: 768px) { .section-padding { padding: 6rem 2.5rem; } }
+    @media (min-width: 1024px) { .section-padding { padding: 8rem 4rem; } }
+    .hover-underline {
+      position: relative;
+    }
+    .hover-underline::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; width: 0%; height: 1.5px;
+      background: #1a1a1a; transition: width 0.25s ease;
+    }
+    .hover-underline:hover::after { width: 100%; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -6px rgba(0,0,0,0.06); }
+    .fade-up { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    /* mobile menu */
+    .mobile-menu { transition: opacity 0.3s ease, transform 0.3s ease; transform-origin: top; }
+    .mobile-menu.hidden-menu { opacity: 0; transform: scaleY(0.95); pointer-events: none; }
+    .mobile-menu.open { opacity: 1; transform: scaleY(1); pointer-events: all; }
+    /* focus states */
+    a:focus-visible, button:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
+    /* minimal accent: sophisticated dark */
+    .accent-link { color: #1a1a1a; font-weight: 500; border-bottom: 1px solid rgba(0,0,0,0.15); transition: border-color 0.2s; }
+    .accent-link:hover { border-color: #1a1a1a; }
+  </style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" id="scrollProgress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+<!-- Navigation -->
+<header class="fixed top-0 left-0 w-full z-50 bg-white/75 nav-blur border-b border-black/5 transition-shadow duration-200" id="navbar">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 flex items-center justify-between h-16 md:h-20">
+    <a href="#" class="text-xl font-medium tracking-tight text-[#121212]">Ebuka Odenigbo</a>
+    <!-- desktop nav -->
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#2b2b2b]">
+      <a href="#about" class="hover-underline">About</a>
+      <a href="#experience" class="hover-underline">Experience</a>
+      <a href="#skills" class="hover-underline">Skills</a>
+      <a href="#projects" class="hover-underline">Projects</a>
+      <a href="#contact" class="hover-underline">Contact</a>
+    </nav>
+    <!-- mobile toggle -->
+    <button class="md:hidden w-8 h-8 flex items-center justify-center rounded-md focus:outline-none focus:ring-2 focus:ring-black/20" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span class="sr-only">Menu</span>
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" id="menuIcon"/>
+      </svg>
+    </button>
+  </div>
+  <!-- mobile menu -->
+  <div class="md:hidden bg-white/95 nav-blur border-b border-black/5 mobile-menu hidden-menu" id="mobileMenu" role="navigation">
+    <div class="px-6 py-5 flex flex-col gap-4 text-base font-medium text-[#1a1a1a]">
+      <a href="#about" class="py-1 border-b border-transparent hover:border-black/10 transition">About</a>
+      <a href="#experience" class="py-1 border-b border-transparent hover:border-black/10 transition">Experience</a>
+      <a href="#skills" class="py-1 border-b border-transparent hover:border-black/10 transition">Skills</a>
+      <a href="#projects" class="py-1 border-b border-transparent hover:border-black/10 transition">Projects</a>
+      <a href="#contact" class="py-1 border-b border-transparent hover:border-black/10 transition">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main class="pt-16 md:pt-20">
+  <!-- HERO -->
+  <section class="max-w-6xl mx-auto px-6 md:px-10 section-padding pt-20 md:pt-28" id="hero">
+    <div class="flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-16">
+      <div class="flex-1 space-y-5">
+        <span class="inline-block text-sm font-medium tracking-widest uppercase text-[#3a3a3a]">Hello, I'm</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1] text-[#121212]">Ebuka Odenigbo</h1>
+        <p class="text-xl md:text-2xl font-light text-[#2b2b2b]">Data Analyst</p>
+        <p class="max-w-lg text-[#3a3a3a] text-base md:text-lg leading-relaxed">Detail-oriented analyst with strong Excel &amp; Power BI skills, turning raw data into actionable insights for better business decisions.</p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#projects" class="px-6 py-3 bg-[#121212] text-white text-sm font-medium rounded-full transition hover:bg-[#2b2b2b] focus:ring-2 focus:ring-offset-2 focus:ring-black">View My Work</a>
+          <!-- Let's Connect button: direct email link -->
+          <a href="mailto:Databydenigbo@gmail.com" class="px-6 py-3 border border-[#121212] text-[#121212] text-sm font-medium rounded-full transition hover:bg-[#121212] hover:text-white focus:ring-2 focus:ring-offset-2 focus:ring-black">Let's Connect</a>
+        </div>
+        <div class="pt-2 text-sm text-[#4a4a4a] flex items-center gap-2">
+          <span class="inline-block w-2 h-2 bg-green-500 rounded-full"></span>
+          Available for opportunities
+        </div>
+      </div>
+      <!-- subtle right visual – minimalist monogram / abstract -->
+      <div class="flex-1 flex justify-center lg:justify-end">
+        <div class="w-48 h-48 md:w-64 md:h-64 rounded-full bg-[#eaeaea] flex items-center justify-center text-5xl md:text-7xl font-light text-[#1a1a1a] tracking-tight select-none">
+          EO
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="max-w-6xl mx-auto px-6 md:px-10 section-padding border-t border-black/5" id="about">
+    <div class="max-w-3xl fade-up">
+      <span class="text-xs font-semibold tracking-widest uppercase text-[#4a4a4a]">About</span>
+      <h2 class="text-3xl md:text-4xl font-medium tracking-tight mt-1 mb-5">Building clarity from data</h2>
+      <div class="space-y-4 text-[#2b2b2b] leading-relaxed">
+        <p>Ebuka Odenigbo is a Data Analyst with a strong foundation in Microsoft Excel and Power BI, complemented by working knowledge of SQL and Python. He specialises in data cleaning, validation, interactive dashboarding, and translating complex findings into clear narratives for stakeholders.</p>
+        <p>With a B.Sc. in Industrial Chemistry and hands-on experience at Kodex Africa, Ebuka combines analytical rigour with a problem-solving mindset. He is passionate about evidence-based decision-making and continuous learning.</p>
+        <div class="grid grid-cols-2 gap-2 pt-3 text-sm text-[#3a3a3a]">
+          <span><span class="font-medium">Location</span> · Akwa, Nigeria</span>
+          <span><span class="font-medium">Experience</span> · Entry-level</span>
+          <span><span class="font-medium">Education</span> · B.Sc. Industrial Chemistry</span>
+          <span><span class="font-medium">Focus</span> · BI &amp; Analytics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="max-w-6xl mx-auto px-6 md:px-10 section-padding border-t border-black/5" id="experience">
+    <div class="fade-up">
+      <span class="text-xs font-semibold tracking-widest uppercase text-[#4a4a4a]">Experience</span>
+      <h2 class="text-3xl md:text-4xl font-medium tracking-tight mt-1 mb-8">Where I've worked</h2>
+      <div class="border-l-2 border-[#d0d0d0] pl-6 md:pl-10 space-y-10">
+        <div>
+          <div class="flex flex-wrap items-baseline gap-2">
+            <h3 class="text-xl font-semibold text-[#121212]">Data Analyst</h3>
+            <span class="text-sm font-medium text-[#4a4a4a]">· Kodex Africa</span>
+          </div>
+          <p class="text-sm text-[#4a4a4a] mb-2">February 2026 – Present</p>
+          <ul class="list-disc list-inside text-[#2b2b2b] space-y-1 text-sm md:text-base leading-relaxed">
+            <li>Cleaned and validated data to improve accuracy and consistency.</li>
+            <li>Analysed datasets using Excel, SQL, Power BI and Python to generate business insights.</li>
+            <li>Built interactive Power BI dashboards used by teams to track KPIs, reducing manual reporting time.</li>
+            <li>Identified trends, patterns, and anomalies to support decision-making.</li>
+            <li>Created reports and visualizations for technical and non-technical stakeholders.</li>
+            <li>Wrote SQL queries to extract, clean and join data from databases.</li>
+            <li>Performed exploratory data analysis (EDA) using Pandas, NumPy, and Matplotlib.</li>
+            <li>Developed DAX measures for time intelligence to track performance trends month-over-month.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="max-w-6xl mx-auto px-6 md:px-10 section-padding border-t border-black/5" id="skills">
+    <div class="fade-up">
+      <span class="text-xs font-semibold tracking-widest uppercase text-[#4a4a4a]">Expertise</span>
+      <h2 class="text-3xl md:text-4xl font-medium tracking-tight mt-1 mb-8">Skills &amp; tools</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-[#4a4a4a] mb-3">Technical</h4>
+          <ul class="space-y-1.5 text-[#1f1f1f]">
+            <li>Microsoft Excel (Pivot Tables, Power Query)</li>
+            <li>Power BI (DAX, Interactive Dashboards)</li>
+            <li>SQL (Joins, Window Functions)</li>
+            <li>Python (Pandas, NumPy, Matplotlib)</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-[#4a4a4a] mb-3">Core</h4>
+          <ul class="space-y-1.5 text-[#1f1f1f]">
+            <li>Data Cleaning &amp; Validation</li>
+            <li>Data Visualisation &amp; Reporting</li>
+            <li>Analytical Thinking &amp; Problem Solving</li>
+            <li>Attention to Detail</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-[#4a4a4a] mb-3">Professional</h4>
+          <ul class="space-y-1.5 text-[#1f1f1f]">
+            <li>Communication &amp; Storytelling</li>
+            <li>Teamwork &amp; Stakeholder Collaboration</li>
+            <li>Continuous Learning</li>
+            <li>Business Intelligence</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="max-w-6xl mx-auto px-6 md:px-10 section-padding border-t border-black/5" id="projects">
+    <div class="fade-up">
+      <span class="text-xs font-semibold tracking-widest uppercase text-[#4a4a4a]">Projects</span>
+      <h2 class="text-3xl md:text-4xl font-medium tracking-tight mt-1 mb-8">Data work</h2>
+      <div class="grid md:grid-cols-2 gap-10">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-black/5 card-hover transition-all">
+          <h3 class="text-xl font-semibold">Amazon Sales Dashboard</h3>
+          <div class="flex flex-wrap gap-1.5 my-2">
+            <span class="text-xs bg-[#eaeaea] px-2 py-0.5 rounded-full">Power BI</span>
+            <span class="text-xs bg-[#eaeaea] px-2 py-0.5 rounded-full">Excel</span>
+          </div>
+          <p class="text-[#2b2b2b] text-sm leading-relaxed">Interactive Power BI dashboard with KPIs, slicers, and drill-through. Identified top-selling products, high-revenue regions, and profit margins. Provided actionable insights for business decisions.</p>
+          <div class="mt-4 text-sm text-[#4a4a4a]">Role: Data Analyst (end-to-end)</div>
+          <!-- no links provided in doc – placeholder comment -->
+          <div class="mt-3 text-xs text-[#6a6a6a]">[Project link not provided]</div>
+        </div>
+        <!-- additional project placeholder – only one project in doc, keep minimal -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-black/5 card-hover transition-all flex flex-col justify-center items-center text-[#4a4a4a] border-dashed">
+          <span class="text-sm font-medium">More projects available upon request</span>
+          <span class="text-xs mt-1">— Ebuka's portfolio is growing —</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + CERTIFICATIONS (compact) -->
+  <section class="max-w-6xl mx-auto px-6 md:px-10 section-padding border-t border-black/5" id="education">
+    <div class="fade-up">
+      <span class="text-xs font-semibold tracking-widest uppercase text-[#4a4a4a]">Education &amp; credentials</span>
+      <h2 class="text-3xl md:text-4xl font-medium tracking-tight mt-1 mb-6">Learning path</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-[#4a4a4a] mb-2">Degree</h4>
+          <p class="font-medium">B.Sc. Industrial Chemistry (Second Class Upper)</p>
+          <p class="text-sm text-[#4a4a4a]">Federal University of Port Harcourt · 2020 – 2025</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-[#4a4a4a] mb-2">Certifications</h4>
+          <ul class="list-disc list-inside text-[#1f1f1f] space-y-1">
+            <li>Kodex Africa Data Analysis Course</li>
+            <li>AQskill Business Intelligence and Data Analytics</li>
+          </ul>
+          <p class="text-sm text-[#4a4a4a] mt-1">Also: Kodex Africa Data Analytics (Excel, Power BI, SQL, Python)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="max-w-6xl mx-auto px-6 md:px-10 section-padding border-t border-black/5" id="contact">
+    <div class="fade-up max-w-2xl">
+      <span class="text-xs font-semibold tracking-widest uppercase text-[#4a4a4a]">Connect</span>
+      <h2 class="text-3xl md:text-4xl font-medium tracking-tight mt-1 mb-4">Let's build something meaningful.</h2>
+      <p class="text-[#2b2b2b] mb-8">Reach out for collaboration, data projects, or opportunities.</p>
+      <div class="flex flex-wrap gap-6 text-sm md:text-base">
+        <a href="mailto:Databydenigbo@gmail.com" class="accent-link">Databydenigbo@gmail.com</a>
+        <!-- phone number as clickable tel link -->
+        <a href="tel:+08024426514" class="accent-link">08024426514</a>
+        <a href="https://www.linkedin.com/in/databydenigbo" target="_blank" rel="noopener noreferrer" class="accent-link">LinkedIn</a>
+        <!-- github, twitter, etc not provided – omit -->
+      </div>
+      <!-- frontend contact form – Send button now triggers email -->
+      <div class="mt-10 bg-white p-6 rounded-2xl shadow-sm border border-black/5">
+        <h4 class="font-medium mb-3">Send a message</h4>
+        <form id="contactForm" class="space-y-4">
+          <div>
+            <label for="name" class="sr-only">Name</label>
+            <input type="text" id="name" placeholder="Your name" class="w-full px-4 py-2.5 bg-[#f4f4f4] border border-transparent rounded-xl focus:border-black/30 focus:outline-none transition text-sm">
+          </div>
+          <div>
+            <label for="email" class="sr-only">Email</label>
+            <input type="email" id="email" placeholder="Email address" class="w-full px-4 py-2.5 bg-[#f4f4f4] border border-transparent rounded-xl focus:border-black/30 focus:outline-none transition text-sm">
+          </div>
+          <div>
+            <label for="message" class="sr-only">Message</label>
+            <textarea id="message" rows="3" placeholder="Message" class="w-full px-4 py-2.5 bg-[#f4f4f4] border border-transparent rounded-xl focus:border-black/30 focus:outline-none transition text-sm resize-y"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-2.5 bg-[#121212] text-white text-sm font-medium rounded-full hover:bg-[#2b2b2b] transition focus:ring-2 focus:ring-offset-2 focus:ring-black">Send</button>
+          <p class="text-xs text-[#6a6a6a] pt-1">* Clicking Send will open your email client</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t border-black/5 max-w-6xl mx-auto px-6 md:px-10 py-8 text-sm text-[#4a4a4a] flex flex-col md:flex-row justify-between items-center gap-2">
+  <div>© 2026 Ebuka Odenigbo · Data Analyst</div>
+  <div class="flex gap-4 text-xs">
+    <a href="https://www.linkedin.com/in/databydenigbo" target="_blank" rel="noopener" class="hover:text-black transition">LinkedIn</a>
+    <span>·</span>
+    <span>Built with HTML, Tailwind &amp; JavaScript</span>
+  </div>
+</footer>
+
+<!-- back to top (minimal) -->
+<button id="backToTop" class="fixed bottom-6 right-6 w-10 h-10 bg-white border border-black/10 rounded-full shadow-sm flex items-center justify-center text-[#121212] hover:bg-black hover:text-white transition-opacity duration-200 opacity-0 pointer-events-none focus:outline-none focus:ring-2 focus:ring-black/20" aria-label="Back to top">↑</button>
+
+<script>
+  (function() {
+    // --- scroll progress ---
+    const progress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progress.style.width = Math.min(percent, 100) + '%';
+      progress.setAttribute('aria-valuenow', Math.round(percent));
+      // navbar blur
+      const nav = document.getElementById('navbar');
+      if (scrollTop > 20) nav.classList.add('shadow-sm');
+      else nav.classList.remove('shadow-sm');
+      // back to top visibility
+      const btn = document.getElementById('backToTop');
+      if (scrollTop > 400) {
+        btn.classList.remove('opacity-0', 'pointer-events-none');
+        btn.classList.add('opacity-100');
+      } else {
+        btn.classList.add('opacity-0', 'pointer-events-none');
+        btn.classList.remove('opacity-100');
+      }
+    });
+
+    // --- mobile menu ---
+    const toggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('mobileMenu');
+    const icon = document.getElementById('menuIcon');
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.contains('open');
+      menu.classList.toggle('hidden-menu');
+      menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', !isOpen);
+      // hamburger animation
+      if (!isOpen) {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>';
+      } else {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>';
+      }
+    });
+    // close on nav click
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden-menu');
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>';
+      });
+    });
+
+    // --- smooth fade-up on scroll (Intersection Observer) ---
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // --- back to top ---
+    document.getElementById('backToTop').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // --- contact form: Send button now opens email with pre-filled message ---
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      
+      // Build email subject and body
+      const subject = encodeURIComponent(`Message from ${name || 'Visitor'} via Ebuka's Portfolio`);
+      let body = '';
+      if (name) body += `Name: ${name}%0A`;
+      if (email) body += `Email: ${email}%0A`;
+      if (message) body += `%0A${message}`;
+      body = encodeURIComponent(body);
+      
+      // Open default email client
+      window.location.href = `mailto:Databydenigbo@gmail.com?subject=${subject}&body=${body}`;
+      
+      // Reset form (optional)
+      this.reset();
+    });
+
+    // --- reduce motion ---
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (prefersReducedMotion.matches) {
+      document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+    }
+  })();
+</script>
+</body>
+</html>
